@@ -117,8 +117,8 @@ body {
 .categories-container::-webkit-scrollbar { display: none; }
 
 .category-card {
-    background-color: #ffffff;
-    border: 1px solid #e0e0e0;
+    background-color: #f3f1f1;
+    border: 1px solid #b6d5f8;
     border-radius: 15px;
     padding: 15px 20px;
     min-width: 130px;
