@@ -128,12 +128,23 @@ body {
     cursor: pointer;
     transition: all 0.2s;
     box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    color: inherit;
+    font: inherit;
 }
 
-.category-card:hover {
+.category-card:hover, .category-card[aria-pressed="true"] {
     transform: translateY(-3px);
     box-shadow: 0 8px 15px rgba(0, 102, 255, 0.1);
     border-color: #0066ff;
+}
+
+.category-card[aria-pressed="true"] {
+    background-color: #e8f0fe;
+}
+
+.category-card:focus-visible {
+    outline: 3px solid rgba(0, 102, 255, 0.35);
+    outline-offset: 2px;
 }
 
 .category-icon { font-size: 32px; margin-bottom: 10px; }
@@ -167,6 +178,11 @@ body {
     scrollbar-width: none;
 }
 .carousel::-webkit-scrollbar { display: none; }
+
+.event-status {
+    color: #666;
+    padding: 18px 0;
+}
 
 .event-card {
     min-width: 300px;
@@ -309,6 +325,8 @@ body {
     border-radius: 12px;
     width: 90%;
     max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
     position: relative;
 }
 
@@ -323,10 +341,49 @@ body {
 
 .modal-content h2 { margin-bottom: 20px; font-size: 22px; }
 
+.auth-description {
+    color: #666;
+    font-size: 14px;
+    margin: -10px 0 18px;
+}
+
 .modal-content form {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.form-status {
+    color: #b42318;
+    font-size: 13px;
+    min-height: 0;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.auth-mode-button {
+    border: 0;
+    background: transparent;
+    color: #0066ff;
+    cursor: pointer;
+    font: inherit;
+    margin-top: 16px;
+    padding: 0;
+}
+
+.auth-mode-button:hover {
+    text-decoration: underline;
+}
+
+.modal-content button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+#eventPrice[hidden] {
+    display: none;
 }
 
 .modal-content input, .modal-content select {
@@ -334,6 +391,71 @@ body {
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 14px;
+}
+.poster-input-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.poster-input-wrapper input[type="text"] {
+    width: 100%;
+    padding-right: 40px; /* Leaves room for the corner icon */
+    box-sizing: border-box;
+}
+
+.corner-upload-icon {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: #eef2ff;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.corner-upload-icon:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.poster-preview-box {
+    position: relative;
+    width: 100%;
+    height: 110px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 6px 0 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.poster-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#removePosterBtn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
 }
 
 .form-row { display: flex; gap: 10px; }
