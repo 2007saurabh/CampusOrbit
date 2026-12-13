@@ -3,7 +3,6 @@
 CampusOrbit is a full-stack campus event management platform that helps organizers publish events and enables students to discover activities and manage registrations. The project includes a responsive HTML/CSS/JavaScript frontend and an Express.js REST API backed by MySQL.
 
 ## Overview
---
 
 CampusOrbit separates the client interface, server API, and database while keeping the project easy to run locally.
 
